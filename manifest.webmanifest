@@ -1,0 +1,23 @@
+{
+  "name": "物の持ち主のきまり",
+  "short_name": "持ち主のきまり",
+  "description": "物や土地を持つ・拾う・買う・共有する場面から、民法の決まりを当てる1日5問",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3efe4",
+  "theme_color": "#f3efe4",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
