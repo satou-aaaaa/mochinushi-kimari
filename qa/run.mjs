@@ -56,7 +56,7 @@ function resolve(P) {
     case "ichinen": { const m = q.match(/^(.さん)・.さん・.さんの3人.+?(.さん)は、持分に応じた費用を(\d+)か月/); if (!m) return null; return +m[3] > 12 ? `償金を払えば、${m[2]}の持分を取れる` : `まだ、${m[2]}の持分を取れない`; }
     case "houki": { const m = q.match(/^(.さん)・(.さん)・(.さん)の3人.+?(.さん)が(持分を放棄した|亡くなった)/); if (!m) return null; const o = [m[1], m[2], m[3]].filter((x) => x !== m[4]); return `${o[0]}と${o[1]}の物になる`; }
     case "kaishu": return /8か月/.test(q) ? "言える" : /14か月/.test(q) ? "もう言えない（1年すぎた）" : /事情を知らない/.test(q) ? "言えない（事情を知らずに買った）" : /事情を知っている/.test(q) ? "言える（事情を知って買った）" : null;
-    case "kajitsu": return /裁判を起こし/.test(q) ? "返す（裁判のときから悪意とみなす）" : /自分の物と信じて使い、/.test(q) ? "返さなくてよい" : /他人の果樹園と知りながら/.test(q) ? "返す（売った分は代金を払う）" : null;
+    case "kajitsu": return /裁判を起こし/.test(q) ? "返す（裁判のときから悪意とみなす）" : /自分の物と信じて使い、/.test(q) ? "返さなくてよい（自分の物になる）" : /他人の果樹園と知りながら/.test(q) ? "返す（売った分は代金を払う）" : null;
     default: return FIX[P.kind] || null;
   }
 }
@@ -72,6 +72,7 @@ function resolve(P) {
       if (!r) why.push("解き直しの表に無い種類");
       else if (P.ans !== r) why.push(`答えが解き直し（${r}）とちがう`);
       if (P.opts.filter((o) => o === r).length !== 1) why.push("解き直しの答えが選び肢に1つだけでない");
+      if (P.opts.some((o) => o !== P.ans && (P.ans.startsWith(o) || o.startsWith(P.ans)))) why.push("選び肢が正解の書き出し・正解が選び肢の書き出し（同じ意味の正解が2つに読める）");
       if (!G.GROUPS[P.grp]) why.push("2段目が無い");
       if (!P.src.length || P.src.some((x) => !Array.isArray(x) || !/^https:\/\/laws\.e-gov\.go\.jp\/law\//.test(x[1]) || !/^民法 第\d+条/.test(x[0]))) why.push("出典が無い");
       if (!P.src.some(([nm]) => { const m = nm.match(/第[\d]+条(の\d+)?/); return m && k.why.includes(m[0]); })) why.push("説明に出典の条が無い");
